@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazyken Amanzholova — Java / Software Engineer</title>
+<meta name="description" content="Java and Spring Boot developer from Almaty. REST APIs, Spring Data JPA, AOP, caching, PostgreSQL. EPAM × Tech Orda Java program.">
+<meta property="og:title" content="Nazyken Amanzholova — Java / Software Engineer">
+<meta property="og:description" content="Spring Boot projects: Dastarkhan API, Catalog (AOP + caching), Bookshelf (JPA + PostgreSQL), plus fullstack work.">
+<meta property="og:image" content="https://nvrrmindd.github.io/se_java/img/dastarkhan.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111'/><text x='50' y='68' font-family='Helvetica,Arial' font-size='52' font-weight='700' text-anchor='middle' fill='%23f89820'>na</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #111111; --dim: #7a7a7a; --rule: #e8e8e8; --soft: #f4f4f2; --java: #e76f00;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+
+  /* top */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+  .top b { font-weight: 700; }
+  .top b i { font-style: normal; color: var(--java); }
+  .top nav { display: flex; gap: 24px; font-size: 14px; }
+  .top nav a { text-decoration: none; color: var(--dim); }
+  .top nav a:hover { color: var(--fg); }
+  .top nav a.cv { color: var(--fg); border-bottom: 1px solid var(--fg); }
+
+  .hero { padding: 72px 0 88px; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 74px); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin: 0; }
+  .hero .lead { font-size: clamp(18px, 1.8vw, 22px); color: #444; max-width: 760px; margin: 24px 0 0; }
+  .hero .lead b { color: var(--fg); }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-top: 40px; font-size: 15px; }
+  .hero .meta div { min-width: 160px; }
+  .hero .meta small { display: block; color: var(--dim); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .hero .meta .j small { color: var(--java); }
+
+  /* featured java projects */
+  .proj { padding: 72px 0; background: var(--p-bg); color: var(--p-fg); }
+  .proj .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+  .proj .num { color: var(--p-acc); }
+  .proj h2 { font-size: clamp(36px, 4.4vw, 60px); letter-spacing: -.03em; line-height: 1; margin: 14px 0 16px; }
+  .proj p { margin: 0 0 18px; opacity: .85; }
+  .proj ul { margin: 0 0 22px; padding: 0; list-style: none; font-size: 15px; }
+  .proj li { padding: 8px 0; border-top: 1px solid var(--p-rule); }
+  .proj code { font-family: var(--mono); font-size: 13px; background: var(--p-code); padding: 1px 5px; }
+  .proj .stack { font-family: var(--mono); font-size: 12px; opacity: .6; margin-bottom: 22px; }
+  .proj .go { display: flex; gap: 12px; flex-wrap: wrap; }
+  .proj .go a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 18px; border: 1px solid var(--p-fg); }
+  .proj .go a:first-child { background: var(--p-fg); color: var(--p-bg); }
+  .proj .go a:hover { opacity: .8; }
+  .shot { border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); border: 1px solid var(--p-rule); transition: transform .3s; text-decoration: none; display: block; }
+  .shot:hover { transform: translateY(-4px); }
+  .bar { height: 26px; background: var(--p-bar); display: flex; gap: 6px; align-items: center; padding: 0 10px; font-family: var(--mono); font-size: 11px; color: var(--p-dim); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--p-rule); }
+  .bar span { margin-left: 10px; }
+  .term { background: #0b0f14; color: #c9d1d9; font: 13px/1.7 var(--mono); padding: 22px 24px; margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .term .c { color: #6e7681; } .term .in { color: #79c0ff; } .term .out { color: #7ee787; } .term .sql { color: #d2a8ff; } .term .err { color: #ff7b72; } .term .p { color: #f89820; }
+
+  .p1 { --p-bg: #eef2ea; --p-fg: #141a12; --p-acc: #3b7d23; --p-rule: rgba(0,0,0,.12); --p-bar: #dfe6da; --p-dim: #6b7466; --p-code: rgba(0,0,0,.06); }
+  .p2 { --p-bg: #0f141b; --p-fg: #eef1f5; --p-acc: #f89820; --p-rule: rgba(255,255,255,.14); --p-bar: #1b222c; --p-dim: #7d8794; --p-code: rgba(255,255,255,.08); }
+  .p2 .wrap > :first-child { order: 2; }
+
+  /* sections */
+  section.block { padding: 96px 0 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--fg); padding-bottom: 12px; margin-bottom: 28px; gap: 16px; }
+  .head h3 { font-size: 28px; letter-spacing: -.02em; margin: 0; }
+  .head a, .head span { color: var(--dim); font-size: 14px; text-decoration: none; }
+
+  /* spring practice grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--soft); padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transition: background .2s; }
+  .card:hover { background: #ebebe8; }
+  .card h4 { margin: 0; font-size: 18px; letter-spacing: -.01em; display: flex; justify-content: space-between; gap: 10px; }
+  .card h4::after { content: "↗"; color: var(--dim); font-weight: 400; }
+  .card p { margin: 0; font-size: 14px; color: #444; flex: 1; }
+  .card .mono { color: var(--dim); text-transform: none; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .tags span { font-family: var(--mono); font-size: 11px; padding: 2px 7px; background: #fff; border: 1px solid var(--rule); }
+  .card.java { border-top: 3px solid var(--java); }
+  div.card h4::after { content: none; }
+  .card.dark { background: var(--fg); color: #fff; }
+  .card.dark p { color: #cfcfcf; }
+  .card.dark:hover { background: #262626; }
+  .card.dark .tags span { background: transparent; border-color: #333; color: #bbb; }
+
+  /* epam strip */
+  .epam { margin-top: 16px; display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding: 28px; background: #fff7ef; border: 1px solid #f3dcc4; }
+  .epam h4 { margin: 6px 0 0; font-size: 24px; letter-spacing: -.02em; }
+  .epam .mono { color: var(--java); }
+  .epam ul { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .epam li { padding: 7px 0; border-top: 1px solid #f3dcc4; }
+  .epam li:first-child { border-top: 0; padding-top: 0; }
+
+  /* fullstack work with screenshots */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sc { text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
+  .sc .im { border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); aspect-ratio: 3 / 2; }
+  .sc .im img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s; }
+  .sc:hover .im img { transform: scale(1.03); }
+  .sc h4 { margin: 0; font-size: 19px; letter-spacing: -.01em; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .sc h4 small { font-family: var(--mono); font-size: 11px; font-weight: 400; padding: 2px 7px; background: var(--fg); color: #fff; }
+  .sc p { margin: 0; font-size: 14px; color: #444; }
+  .sc .mono { color: var(--dim); text-transform: none; }
+
+  /* hackathons */
+  .wins { display: grid; grid-template-columns: repeat(5, 1fr); border-left: 1px solid var(--rule); }
+  .win { padding: 4px 20px 8px; border-right: 1px solid var(--rule); }
+  .win b { display: block; font-size: 64px; line-height: 1; letter-spacing: -.05em; }
+  .win b sup { font-size: 20px; letter-spacing: 0; vertical-align: top; position: relative; top: 8px; margin-left: 2px; }
+  .win b em { font-style: normal; font-size: 22px; color: var(--dim); letter-spacing: -.01em; }
+  .win span { display: block; margin-top: 14px; font-size: 14px; color: #444; }
+
+  /* about */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .cols h5 { margin: 0 0 14px; }
+  .entry { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+  .entry b { display: block; }
+  .entry b.j { color: var(--java); }
+  .entry small { color: var(--dim); display: block; font-size: 13px; }
+  .entry div { margin-top: 6px; color: #444; font-size: 14px; }
+
+  footer { margin-top: 120px; background: var(--fg); color: #fff; padding: 72px 0 40px; }
+  footer .big { font-size: clamp(32px, 6vw, 84px); letter-spacing: -.04em; font-weight: 700; line-height: 1; text-decoration: none; display: inline-block; border-bottom: 3px solid #fff; }
+  footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 56px; color: #9a9a9a; font-size: 14px; }
+  footer .row a { color: #fff; text-decoration: none; margin-right: 24px; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 16px; }
+    .top nav a:not(.cv) { display: none; }
+    .hero { padding: 40px 0 56px; }
+    .proj { padding: 48px 0; }
+    .proj .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .p2 .wrap > :first-child { order: 0; }
+    .wins { grid-template-columns: 1fr 1fr; border-left: 0; }
+    .win { border-right: 0; border-top: 1px solid var(--rule); padding: 16px 0; }
+    .grid, .cols, .shots, .epam { grid-template-columns: 1fr; }
+    .term { font-size: 12px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <b>Java developer<i>.</i> Almaty</b>
+    <nav>
+      <a href="#java">Java</a>
+      <a href="#fullstack">Fullstack</a>
+      <a href="#about">About</a>
+      <a class="cv" href="cv.pdf">CV ↓</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <h1>Nazyken Amanzholova</h1>
+    <p class="lead">Software engineer focused on <b>Java and Spring Boot</b>: REST APIs, validation and error handling, Spring Data JPA, AOP and caching. Currently in the <b>EPAM × Tech Orda</b> Java program.</p>
+    <div class="meta">
+      <div class="j"><small>Core</small>Java 17, Spring Boot 3, Maven</div>
+      <div class="j"><small>Data</small>Spring Data JPA, PostgreSQL, H2</div>
+      <div><small>Also</small>TypeScript, React, NestJS, Python</div>
+      <div><small>Studying</small>KBTU, Information Systems · 2027</div>
+      <div><small>Looking for</small>Java / backend job or internship · on-site / hybrid</div>
+    </div>
+  </header>
+</div>
+
+<div id="java">
+  <article class="proj p1">
+    <div class="wrap">
+      <div>
+        <div class="mono num">01 — Spring Boot · REST API</div>
+        <h2>Dastarkhan API</h2>
+        <p>REST API for Kazakh cuisine recipes: full CRUD with proper status codes, request validation, a single place for error handling and build profiles for dev and prod.</p>
+        <ul>
+          <li>Request/response DTOs, Bean Validation (<code>@NotBlank</code>, <code>@Min</code>, <code>@Size</code>) with per-field error messages</li>
+          <li><code>@RestControllerAdvice</code> maps errors to one JSON format: 400, 404, never a stack trace</li>
+          <li>Maven profiles <code>-Pprod</code>: own port, log level and error settings</li>
+          <li>OpenAPI docs and Swagger UI via springdoc</li>
+        </ul>
+        <div class="stack">Java 17 · Spring Boot 3.3 · Spring Web · Validation · springdoc-openapi · Maven</div>
+        <div class="go"><a href="https://github.com/nvrrmindd/spring-boot/tree/main/dastarkhan-api">View code</a></div>
+      </div>
+      <a class="shot" href="https://github.com/nvrrmindd/spring-boot/tree/main/dastarkhan-api"><div class="bar"><i></i><i></i><i></i><span>localhost:8080/swagger-ui</span></div><img src="img/dastarkhan.jpg" alt="Swagger UI of Dastarkhan API with GET, PUT, DELETE and POST endpoints for /api/recipes" loading="lazy" width="1440" height="960"></a>
+    </div>
+  </article>
+
+  <article class="proj p2">
+    <div class="wrap">
+      <div>
+        <div class="mono num">02 — Spring AOP · Spring Cache · JPA</div>
+        <h2>Catalog</h2>
+        <p>Product catalog service with a logging and execution-time aspect over the whole service layer and caching on the read-heavy endpoint.</p>
+        <ul>
+          <li><code>@Around</code> aspect on <code>within(service..*)</code>: logs arguments, result time and exceptions, then rethrows</li>
+          <li><code>@Cacheable</code> on get-by-id, <code>@CacheEvict</code> on update and delete, so stale data is never served</li>
+          <li><code>@Order</code> puts the logging proxy outside the cache proxy, so a cache hit shows up as 0 ms</li>
+          <li>Spring Data JPA repository on H2</li>
+        </ul>
+        <div class="stack">Java 17 · Spring Boot 3.5 · Spring AOP · Spring Cache · Spring Data JPA · H2</div>
+        <div class="go"><a href="https://github.com/nvrrmindd/spring-boot/tree/main/catalog">View code</a></div>
+      </div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>catalog — console</span></div>
+<pre class="term"><span class="c"># GET /api/products/1 — first call, cache miss</span>
+<span class="in">--&gt; ProductService.getById(..) args=[1]</span>
+<span class="sql">Hibernate: select p1_0.id,... from product p1_0 where p1_0.id=?</span>
+<span class="out">&lt;-- ProductService.getById(..) returned in <span class="p">18 ms</span></span>
+
+<span class="c"># GET /api/products/1 — second call, cache hit, no SQL</span>
+<span class="in">--&gt; ProductService.getById(..) args=[1]</span>
+<span class="out">&lt;-- ProductService.getById(..) returned in <span class="p">0 ms</span></span>
+
+<span class="c"># PUT /api/products/1 — @CacheEvict drops the entry</span>
+<span class="c"># GET /api/products/999</span>
+<span class="err">xxx ProductService.getById(..) threw NoSuchElementException</span>
+<span class="c">→ 404 Not Found</span></pre>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="wrap">
+  <section class="block">
+    <div class="head"><h3>More Spring Boot</h3><a href="https://github.com/nvrrmindd/spring-boot">github.com/nvrrmindd/spring-boot ↗</a></div>
+    <div class="grid">
+      <a class="card java" href="https://github.com/nvrrmindd/spring-boot/tree/main/bookshelf"><h4>Bookshelf</h4><p>Books REST API on PostgreSQL: JPA entity and repository, paging and sorting with <code>Pageable</code>, search by author, schema checked on startup (<code>ddl-auto=validate</code>), DB credentials from environment.</p><div class="tags"><span>Spring Data JPA</span><span>PostgreSQL</span><span>Pagination</span></div></a>
+      <a class="card java" href="https://github.com/nvrrmindd/spring-boot/tree/main/practice2-3-demo"><h4>Config &amp; profiles</h4><p>Maven dependency management, dev/test profiles, typed <code>@ConfigurationProperties</code>, constructor injection and a <code>@ConditionalOnProperty</code> bean. Covered by 5 tests.</p><div class="tags"><span>Profiles</span><span>DI</span><span>JUnit</span></div></a>
+      <a class="card java" href="https://github.com/nvrrmindd/spring-boot/tree/main/practice6-demo"><h4>External API client</h4><p><code>RestTemplate</code> client for a third-party API with connect/read timeouts from config and a fallback response when the service is down.</p><div class="tags"><span>RestTemplate</span><span>Timeouts</span><span>Fallback</span></div></a>
+      <a class="card java" href="https://github.com/nvrrmindd/spring-boot/tree/main/practice5-demo"><h4>AOP basics</h4><p>First version of the logging aspect and method caching on an in-memory product service.</p><div class="tags"><span>Spring AOP</span><span>Cache</span></div></a>
+      <div class="card java"><h4 style="--x:0">Finance Tracker API</h4><p>REST API for personal finance tracking: accounts, transactions, categories. Layered architecture, containerized and deployed on Railway.</p><div class="tags"><span>Spring Boot</span><span>PostgreSQL</span><span>Docker</span><span>Railway</span></div></div>
+      <a class="card dark" href="https://github.com/nvrrmindd/QueenCodes2025"><h4>QueenCODES 2025</h4><p>Competitive programming contest, 1st place. Algorithms and data structures under time limits.</p><div class="tags"><span>C++</span><span>Algorithms</span></div></a>
+    </div>
+
+    <div class="epam">
+      <div>
+        <div class="mono">Oct 2026 – now · 29 weeks</div>
+        <h4>EPAM × Tech Orda</h4>
+        <div style="color:#666;font-size:14px;margin-top:6px">Java Development with AI Tools</div>
+      </div>
+      <ul>
+        <li>Core Java tasks checked by EPAM Autocode: unit tests must pass before a task is accepted</li>
+        <li>Tasks submitted through Git to EPAM Autocode, tested with JUnit 5, built with Maven</li>
+        <li>Admitted through an entry assessment; runs alongside the KBTU course “Backend Development with Spring”</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="fullstack">
+    <div class="head"><h3>Fullstack &amp; product work</h3><span>where the backend meets a real UI</span></div>
+    <div class="shots">
+      <a class="sc" href="https://github.com/nvrrmindd/briefboard">
+        <div class="im"><img src="img/briefboard.jpg" alt="BriefBoard dashboard" loading="lazy"></div>
+        <h4>BriefBoard</h4>
+        <p>Client brief → project → kanban board for a creative studio. Accepting a brief runs in a DB transaction with a row lock; JWT auth, role guard; 20 unit + e2e tests on real PostgreSQL, Docker, CI.</p>
+        <span class="mono">Next.js · NestJS · TypeORM · PostgreSQL · Docker</span>
+      </a>
+      <a class="sc" href="https://pruf-35gj.onrender.com">
+        <div class="im"><img src="img/trustable.jpg" alt="Trustable? landing page" loading="lazy"></div>
+        <h4>Trustable? <small>top 15 / 400</small></h4>
+        <p>Checks AI answers against real sources via DOI, Crossref and OpenAlex. 0 false accusations on a 72-reference benchmark. Team captain and sole developer.</p>
+        <span class="mono">Angular · FastAPI · asyncio · Docker</span>
+      </a>
+      <a class="sc" href="https://nvrrmindd.github.io/statproof/">
+        <div class="im"><img src="img/provable.jpg" alt="Provable landing page" loading="lazy"></div>
+        <h4>Provable <small>top 8 / 108</small></h4>
+        <p>Decides whether a statistical conclusion holds per household or only per region. Audited 253 indicator pairs on 23,884 households. Team captain and sole developer.</p>
+        <span class="mono">Python · pandas · Plotly · JavaScript</span>
+      </a>
+    </div>
+    <p style="margin:28px 0 0;color:var(--dim);font-size:14px">More projects (React, Angular + Django, iOS, ML) on the <a href="https://nvrrmindd.github.io/">fullstack portfolio ↗</a></p>
+  </section>
+
+  <section class="block" id="hackathons">
+    <div class="head"><h3>Hackathons</h3><span>2025–2026</span></div>
+    <div class="wins">
+      <div class="win"><b>1<sup>st</sup></b><span>QueenCODES 2025, competitive programming</span></div>
+      <div class="win"><b>4<sup>th</sup></b><span>Women in STEM WISH, Freedom Finance ML case (~140 applicants)</span></div>
+      <div class="win"><b>8<em>/108</em></b><span>STAT.DATATHON-2026 final</span></div>
+      <div class="win"><b>12<em>/60</em></b><span>Women's Hack Day 2026 (NU ACM-W), product-design case for Freedom Broker</span></div>
+      <div class="win"><b>15<em>/400</em></b><span>WIT Teens Challenge 2026 final</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="head"><h3>About</h3><span>Kazakh · Russian · English</span></div>
+    <div class="cols">
+      <div>
+        <h5 class="mono">Skills</h5>
+        <div class="entry"><b class="j">Java &amp; Spring</b><div>Java 17, Spring Boot 3, Spring Web, Spring Data JPA, Bean Validation, Spring AOP, Spring Cache, RestTemplate, springdoc-openapi</div></div>
+        <div class="entry"><b class="j">Build &amp; test</b><div>Maven (profiles, dependency management), JUnit 5, Git</div></div>
+        <div class="entry"><b>Databases</b><div>PostgreSQL, H2, SQL, TypeORM</div></div>
+        <div class="entry"><b>Also</b><div>TypeScript, NestJS, React, Next.js, Angular, Python, FastAPI, Docker, GitHub Actions</div></div>
+      </div>
+      <div>
+        <h5 class="mono">Education</h5>
+        <div class="entry"><b>EPAM × Tech Orda</b><small>Java Development with AI Tools · Oct 2026–now</small></div>
+        <div class="entry"><b>Kazakh-British Technical University</b><small>B.Sc. Information Systems · state grant · 2023–2027</small><div>Diploma: multi-agent LLM system for software vulnerability detection (team of 4). Coursework: Backend Development with Spring, Web Development, Data Storage &amp; Analysis.</div></div>
+        <div class="entry"><b>Cisco Networking Academy</b><small>Junior Cybersecurity Analyst · Cybersecurity Essentials</small></div>
+      </div>
+      <div>
+        <h5 class="mono">Experience</h5>
+        <div class="entry"><b>Tengizchevroil (TCO)</b><small>Cybersecurity Intern (paid) · Atyrau · Aug–Sep 2026</small><div>Rotated across Information Risk Management, Data Privacy, IT Reliability and Cybersecurity Intelligence; handled IT and security requests in ServiceNow.</div></div>
+        <div class="entry"><b>KMG PetroChem</b><small>IT Specialist Intern · Atyrau · Summer 2026</small><div>First-line technical support, IT operations and documentation.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="mono" style="color:#9a9a9a;margin-bottom:18px">Open to Java / backend jobs and internships in Almaty</div>
+    <a class="big" href="mailto:kken77701@gmail.com">kken77701@gmail.com</a>
+    <div class="row">
+      <div><a href="https://github.com/nvrrmindd">GitHub</a><a href="cv.pdf">CV (PDF)</a><a href="https://nvrrmindd.github.io/">Fullstack portfolio</a></div>
+      <div>Almaty, Kazakhstan</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
